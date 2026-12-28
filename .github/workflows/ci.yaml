@@ -13,7 +13,7 @@ jobs:
 
       - uses: actions/cache@v4
         with:
-            path: ~/.cache/pip
+            path: /root/.cache/pip
             key: ${{ hashFiles('requirements.txt') }}
 
       - name: Install dependencies
