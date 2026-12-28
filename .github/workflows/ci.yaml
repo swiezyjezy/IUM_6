@@ -26,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: model
-          path: model.pkl
+          path: models/model.pkl
