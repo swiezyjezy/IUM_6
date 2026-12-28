@@ -10,10 +10,14 @@ import joblib
 from pathlib import Path
 
 
-print("Current directory:", Path.cwd())
-print("ENV exists:", Path("/app/.env").exists())
-print("ENV content:", Path("/app/.env").read_text() if Path("/app/.env").exists() else "NOT FOUND")
-load_dotenv()
+ENV_PATH = Path("/app/.env")
+
+print("ENV path:", ENV_PATH)
+print("ENV exists:", ENV_PATH.exists())
+
+load_dotenv(dotenv_path=ENV_PATH, override=True)
+
+print("TEST_SIZE:", os.getenv("TEST_SIZE"))
 
 DATA_PATH = os.getenv("DATA_PATH")
 TEST_SIZE = float(os.getenv("TEST_SIZE"))
