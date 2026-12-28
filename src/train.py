@@ -12,12 +12,7 @@ from pathlib import Path
 
 ENV_PATH = Path("/app/.env")
 
-print("ENV path:", ENV_PATH)
-print("ENV exists:", ENV_PATH.exists())
-
 load_dotenv(dotenv_path=ENV_PATH, override=True)
-
-print("TEST_SIZE:", os.getenv("TEST_SIZE"))
 
 DATA_PATH = os.getenv("DATA_PATH")
 TEST_SIZE = float(os.getenv("TEST_SIZE"))
@@ -38,4 +33,4 @@ pipeline_LR = Pipeline([
 ])
 
 pipeline_LR.fit(X_train, y_train)
-joblib.dump(pipeline_LR, "models/logistic_regression_model.pkl")
+joblib.dump(pipeline_LR, "models/model.pkl")
