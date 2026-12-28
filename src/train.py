@@ -7,7 +7,12 @@ import os
 
 from data_prep import load_data, split_data
 import joblib
+from pathlib import Path
 
+
+print("Current directory:", Path.cwd())
+print("ENV exists:", Path("/app/.env").exists())
+print("ENV content:", Path("/app/.env").read_text() if Path("/app/.env").exists() else "NOT FOUND")
 load_dotenv()
 
 DATA_PATH = os.getenv("DATA_PATH")
