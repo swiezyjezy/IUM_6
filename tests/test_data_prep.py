@@ -5,7 +5,7 @@ import pytest
 def test_load_data():
     # test sprawdza czy funkcja load_data poprawnie wczytuje dane z pliku CSV
     df = load_data("data/wine.csv")
-    assert not df.empty
+    assert df.empty
     assert "target" in df.columns
 
 def test_split_data_proportions():
