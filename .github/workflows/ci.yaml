@@ -10,25 +10,14 @@ jobs:
       image: ghcr.io/swiezyjezy/ium-trainer:1.0
     steps:
       - uses: actions/checkout@v4
-
-      - name: Check pip cache location
-        run: |
-          echo "HOME=$HOME"
-          python -m pip cache dir
-          ls -lah /root/.cache/ || true
-          ls -lah /root/.cache/pip/ || true
-          python -m pip cache info
           
-      - name: Create pip cache directory
-        run: mkdir -p /root/.cache/pip
-
       - uses: actions/cache@v4
         with:
-            path: /root/.cache/pip
+            path: .pip-cache
             key: ${{ hashFiles('requirements.txt') }}
 
       - name: Install dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install --cache-dir .pip-cache -r requirements.txt
 
       - name: Run tests
         run: python -m pytest
