@@ -18,6 +18,9 @@ DATA_PATH = os.getenv("DATA_PATH")
 TEST_SIZE = float(os.getenv("TEST_SIZE"))
 RANDOM_SEED = int(os.getenv("RANDOM_SEED"))
 MODEL_TYPE = os.getenv("MODEL_TYPE")
+API_KEY = os.getenv("API_KEY")
+
+print(f"API_KEY : {API_KEY}")
 
 df = load_data(DATA_PATH)
 X_train, X_test, y_train, y_test = split_data(df, TEST_SIZE, RANDOM_SEED)
