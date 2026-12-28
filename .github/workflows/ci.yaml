@@ -10,4 +10,20 @@ jobs:
       image: ghcr.io/swiezyjezy/ium-trainer:1.0
     steps:
       - uses: actions/checkout@v4
-      - run: python -m pytest
+
+      - uses: actions/cache@v4
+        with:
+          path: .venv
+          key: ${{ hashFiles('requirements.txt') }}
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Train model
+        run: python src/train.py
+
+      - name: Upload trained model
+        uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: model.pkl
