@@ -11,6 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check pip cache location
+        run: |
+          echo "HOME=$HOME"
+          python -m pip cache dir
+          ls -lah /root/.cache/ || true
+          ls -lah /root/.cache/pip/ || true
+          python -m pip cache info
+          
       - name: Create pip cache directory
         run: mkdir -p /root/.cache/pip
 
