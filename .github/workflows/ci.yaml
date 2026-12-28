@@ -1,10 +1,13 @@
 name: CI
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   test:
     runs-on: ubuntu-latest
     container:
-      image: ium-trainer:1.0
+      image: ghcr.io/swiezyjezy/ium-trainer:1.0
     steps:
       - uses: actions/checkout@v4
-      - run: pytest
+      - run: python -m pytest
